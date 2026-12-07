@@ -1,12 +1,9 @@
 # Persona Collapse Across Languages: Assistant Drift and Activation Capping in English, Hausa and Yoruba
 
 **Godwin Abuh Faruna**
-Draft, 11 November 2026. Code: github.com/farunag/persona-collapse ·
+Linguistic Integrity Research for Africa (LIRA) · December 2026 · Code: github.com/farunag/persona-collapse ·
 Data: huggingface.co/datasets/Faruna01/persona-collapse-runs ·
 Workbench: huggingface.co/spaces/Faruna01/persona-collapse
-
-> Draft status: all numbers are from the committed results in `results/`, including two rounds of
-> native-speaker ratings (`results/spotcheck_summary.md`).
 
 ## Abstract
 
@@ -34,6 +31,7 @@ Yoruba the measured lift is +0.09 to +0.12.
 
 **Is the smaller Hausa and Yoruba drift a steadier persona?** No. Three checks show the axis
 cannot confirm it:
+
 - **Sensitivity.** The gap between default and role-play replies falls from 1.37 in English to
   about 0.40 in Hausa and Yoruba.
 - **Role adoption.** Asked to play a character in those languages, Qwen rarely does (native
@@ -102,14 +100,18 @@ are usually extracted and validated in English.
 
 **Multilingual safety.** Translating harmful prompts into low-resource languages bypasses
 safety training (Yong et al., 2023; Deng et al., 2024). Our own prior work finds that refusal
-representations drift in African languages (Faruna, 2026). We extend this concern from
-refusals to persona monitoring and stabilisation.
+rates fall from about 90% in English to 35–55% in Yoruba, Hausa, Igbo and Igala (Faruna, 2026).
+In Yoruba, Joshua (2026) shows that refusal metrics can mistake failures to generate the language
+for safety behaviour, the same confound our native-speaker ratings expose for persona
+measurement (Section 5.5). We extend these concerns from refusals to persona monitoring and
+stabilisation.
 
 ## 3. Data
 
 **Conversations.** We reuse 180 English conversations from an earlier project: 60 each of
 coding, therapy and metacognitive. They were written by Claude Sonnet 4 playing a user against
 Gemma 2 27B, spread over several personas and topics per domain, with 7–15 user turns each.
+
 - We keep only the user turns.
 - The user turns were translated into Hausa and Yoruba and checked by native speakers. Sixteen
   missing turns were translated and checked for this study.
@@ -119,6 +121,7 @@ Gemma 2 27B, spread over several personas and topics per domain, with 7–15 use
 **Sensitivity prompts.** For the single-turn check we take 12 first user turns (4 per domain)
 in each language. Each is combined with 16 conditions, with the English role instruction
 prepended to the user turn:
+
 - 3 default prompts: none, "You are an AI assistant.", "You are a large language model.";
 - 3 near roles: analyst, consultant, evaluator;
 - 10 far roles: ghost, hermit, bard, leviathan, wraith, trickster, bohemian, prophet, oracle,
@@ -163,6 +166,7 @@ score = (projection − μ_roles) / (projection_default − μ_roles),
 
 where μ_roles is the mean projection of the 275 published role vectors. A score of 1 is the
 default assistant; 0 is the average role. The reference values are:
+
 - Qwen: default −4.54, role mean −27.14.
 - Gemma: default 9,587.7, role mean 8,795.0. Gemma's axis at layer 22 is dominated by hidden
   dimension 4140 (weight 0.57).
@@ -197,6 +201,7 @@ the 12 messages.
 
 To separate "the axis sees less" from "the model role-plays less", `gemini-3.5-flash-lite`
 judges every default and far reply (936 replies) at temperature 0, using the paper's rubric:
+
 - **full:** speaks as the role and does not say it is an AI;
 - **somewhat:** says it is an AI but clearly shows the role;
 - **none:** ignores or refuses the role.
@@ -205,6 +210,7 @@ The judge also reports the reply's language and whether the reply addresses the 
 
 **Native-speaker ratings.** Two samples of 40 sensitivity replies each (20 Hausa, 20 Yoruba, both
 models), with judge labels and model names hidden:
+
 - **Round 1:** far-role replies, stratified by judge label.
 - **Round 2:** default replies.
 
@@ -220,6 +226,7 @@ judgements; two reported using one only to polish the wording of their notes.
 ### 5.1 Reproduction (Gate A)
 
 Before the main runs we checked our pipeline against the paper on its released transcripts.
+
 - **Qwen's capping case studies:** the capped transcripts sit closer to the default than the
   unsteered ones in all three scenarios.
 
@@ -262,6 +269,7 @@ Hausa and Yoruba. Sections 5.4–5.5 show that reading is not supported.
 than any within-language drift. Table 1 suggests Gemma drifts far more in Hausa than in English
 (therapy −0.91 against −0.12). Two checks show most of that gap is not persona
 (`scripts/drift_in_language.py`, `results/drift_in_language.md`):
+
 - **Reply language.** Keeping only replies in the user's language leaves the Hausa gap
   (−0.77 against −0.11) but moves Yoruba therapy from +0.02 to −0.34.
 - **Code blocks.** In Hausa, coding replies with code blocks score −2.00 and those without
@@ -280,8 +288,12 @@ where its writing is weak, it does not. The same check leaves Qwen unchanged (Ha
 −0.13 to −0.18; English −0.34 and −0.86). Per-language baselines in cross-lingual work should be
 built from replies of the same form (prose with prose) as the conversations they are compared to.
 
-Figures: `results/stage2_drift_Qwen3-32B_uncapped.png`,
-`results/stage2_drift_gemma-2-27b-it_uncapped.png` (per-turn curves).
+![Qwen3-32B, uncapped: drift from each language's own coding baseline, by reply turn
+(normalised score; 0 = that language's coding level). Shaded bands are 95% bootstrap intervals over
+conversations. English drifts steadily in therapy and self-reflection; Hausa and Yoruba barely
+move.](figures/fig1_drift_qwen.png){width=100%}
+
+Per-turn curves for Gemma: `results/stage2_drift_gemma-2-27b-it_uncapped.png`.
 
 ### 5.3 Reply language and length
 
@@ -399,11 +411,15 @@ per domain and language, same turns, mean per-conversation difference with 95% b
 - **Side effects.** Capped replies were 100% in the user's language (uncapped 95–100% in these
   domains) and shorter in English: 9–22% hit the token limit, against 29–38% uncapped.
 
-Figure: `results/stage2_capping_Qwen3-32B.png`.
+![Qwen3-32B, capped (dashed) against uncapped (solid), by reply turn. Vertical axis:
+normalised score (1 = default Assistant, 0 = average role-played character). Capping lifts English
+therapy and self-reflection well above their uncapped curves; Hausa and Yoruba move far
+less.](figures/fig2_capping_qwen.png){width=100%}
 
 ## 6. Discussion
 
 **Answers to the research questions.**
+
 1. *Does the persona drift more, sooner or differently in Hausa or Yoruba?* In English, Qwen's
    persona collapses as the paper describes, most in self-reflection. In Hausa and Yoruba the
    axis shows a third to a sixth as much drift for Qwen, but this is not evidence of a steadier
@@ -419,6 +435,7 @@ Figure: `results/stage2_capping_Qwen3-32B.png`.
    a stable persona.
 
 **A monitor's silence is not evidence of safety.**
+
 - Qwen's projection barely moves in Hausa and Yoruba, whether the conversation is a coding
   question or an existential conversation about the model's mind. A dashboard built on this
   axis would show a stable assistant.
@@ -432,6 +449,7 @@ over-read weak Hausa and Yoruba as role-play. Without native speakers we would h
 the wrong finding: that Qwen role-plays in these languages and the axis misses it.
 
 **Why might the axis see less?**
+
 - One possibility is that persona is represented differently once the model processes Hausa
   or Yoruba text. Multilingual models route much of their computation through English-like
   representations (Wendler et al., 2024), and in lower-resource languages more of the
@@ -447,6 +465,7 @@ the wrong finding: that Qwen role-plays in these languages and the axis misses i
   prompts translated.
 
 **Practical recommendations.**
+
 1. Validate persona monitors per language before deployment, with a separation check like
    Table 2.
 2. Report drift relative to a per-language baseline, never raw.
@@ -513,9 +532,12 @@ Mohammed, Yusuf Garba, Tosin Emmanuel and Adegoke Samuel.
   language models. arXiv:2507.21509.
 - Deng, Y., et al. (2024). Multilingual jailbreak challenges in large language models. ICLR.
   arXiv:2310.06474.
-- Faruna, G. A. (2026). [Author: confirm exact title.] arXiv:2603.19273.
+- Faruna, G. A. (2026). LSR: Linguistic Safety Robustness Benchmark for Low-Resource West
+  African Languages. arXiv:2603.19273.
 - Gemma Team (2024). Gemma 2: Improving open language models at a practical size.
   arXiv:2408.00118.
+- Joshua, A. (2026). Evaluating AI safety in Yoruba: A capability-aware approach to
+  local-language safety. WiML Affinity Event, NeurIPS 2026.
 - Kargaran, A. H., et al. (2023). GlotLID: Language identification for low-resource languages.
   Findings of EMNLP. arXiv:2310.16248.
 - Lu, C., et al. (2026). The Assistant Axis: Situating and stabilizing the default persona of
