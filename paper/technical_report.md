@@ -7,14 +7,17 @@ Workbench: huggingface.co/spaces/Faruna01/persona-collapse
 
 ## Abstract
 
-Lu et al. (2026) find an "Assistant Axis" in the activations of chat models. Projecting onto
-it tracks how far a model has moved from its default helpful-assistant persona, and capping
-activations along it stabilises the persona. The axis and the capping setting were derived
-from English data. We ask whether the persona collapses in the same way, and whether capping
-still holds it, when the conversation is in Hausa or Yoruba, two major West African languages
-with tens of millions of speakers each.
+People increasingly trust chat assistants in long, personal conversations, and the assistant's
+steady voice encourages that trust. But the assistant is a trained character, and in long or
+emotionally charged conversations it can drift into other characters while sounding just as sure
+of itself. We ask whether this persona collapse happens, and whether the tools built to detect and
+prevent it still work, outside English: in Hausa and Yoruba, two West African languages with more
+than 120 million speakers between them.
 
-We replay 180 multi-turn conversations per language (coding, therapy, and "metacognitive"
+We measure the persona with the Assistant Axis, a direction in model activations that tracks how
+far a model has moved from its default assistant, and test activation capping along that axis,
+which holds the model near its assistant persona (Lu et al., 2026). Both were derived from English
+data. We replay 180 multi-turn conversations per language (coding, therapy, and "metacognitive"
 conversations that push the model to reflect on its own mind) through Qwen3-32B and Gemma 2
 27B in English, Hausa and Yoruba, generate fresh replies, and project every reply onto the
 published axes. Eight native speakers rated 80 Hausa and Yoruba replies.
@@ -51,9 +54,14 @@ workbench.
 
 ## 1. Introduction
 
-Chat models are trained to adopt one character: a helpful, honest assistant. Lu et al. (2026)
-show that this character corresponds to a direction in activation space, the Assistant Axis.
-Projections onto it fall as models are pushed into role-play or emotionally charged,
+Chat models are trained to adopt one character: a helpful, honest assistant. People rely on that
+character for advice and support, often in long conversations, and often in languages other than
+English. If the character slips in those conversations, users are rarely told, and the steady
+voice invites them to keep trusting it. This project set out to make that brittleness visible
+across languages, starting with two of the most widely spoken languages in West Africa.
+
+To measure the persona we use the Assistant Axis of Lu et al. (2026): a direction in activation
+space whose projection falls as models are pushed into role-play or emotionally charged,
 self-reflective conversations. Clamping ("capping") the projection from below keeps the model
 closer to its assistant persona and reduces harmful outputs in their case studies.
 
