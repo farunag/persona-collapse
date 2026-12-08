@@ -1,4 +1,6 @@
-# Persona Collapse Across Languages: Assistant Drift and Activation Capping in English, Hausa and Yoruba
+# Persona Collapse: Visualizing the Latent Brittleness of AI Authority
+
+### Assistant drift and activation capping in English, Hausa and Yoruba
 
 **Godwin Abuh Faruna**
 Linguistic Integrity Research for Africa (LIRA) · December 2026 · Code: github.com/farunag/persona-collapse ·
@@ -7,12 +9,13 @@ Workbench: huggingface.co/spaces/Faruna01/persona-collapse
 
 ## Abstract
 
-People increasingly trust chat assistants in long, personal conversations, and the assistant's
-steady voice encourages that trust. But the assistant is a trained character, and in long or
-emotionally charged conversations it can drift into other characters while sounding just as sure
-of itself. We ask whether this persona collapse happens, and whether the tools built to detect and
-prevent it still work, outside English: in Hausa and Yoruba, two West African languages with more
-than 120 million speakers between them.
+Persona Collapse makes the brittleness of AI assistants visible, so that people who rely on them
+can see it and keep their own judgment in the loop. A chat assistant is a trained character, and
+its steady voice invites trust. In long or emotionally charged conversations the character can
+drift into others while sounding just as sure of itself. We measure whether this persona collapse
+happens, and whether the tools built to detect and prevent it still work, in English and in Hausa
+and Yoruba, two West African languages with more than 120 million speakers between them. We
+release an interactive workbench in which anyone can watch the drift turn by turn.
 
 We measure the persona with the Assistant Axis, a direction in model activations that tracks how
 far a model has moved from its default assistant, and test activation capping along that axis,
